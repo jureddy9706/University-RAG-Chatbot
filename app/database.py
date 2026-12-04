@@ -11,8 +11,9 @@ def create_table():
     """
     Create the 'logs' table if it doesn't exist.
     """
+    os.makedirs(DB_DIR, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
-    cur  = conn.cursor()
+    cur = conn.cursor()
     cur.execute("""
         CREATE TABLE IF NOT EXISTS logs (
             id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -36,7 +37,7 @@ def reset_table():
     """
     os.makedirs(DB_DIR, exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
-    cur  = conn.cursor()
+    cur = conn.cursor()
     cur.execute("DROP TABLE IF EXISTS logs")
     conn.commit()
     conn.close()
@@ -57,7 +58,7 @@ def log_qa_interaction(
     Append a new interaction to the 'logs' table.
     """
     conn = sqlite3.connect(DB_PATH)
-    cur  = conn.cursor()
+    cur = conn.cursor()
     timestamp = datetime.utcnow().isoformat()
 
     cur.execute("""

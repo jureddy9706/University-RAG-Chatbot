@@ -1,2 +1,13 @@
-chroma_db/chroma.sqlite3
+# Local generated data
 chroma_db/
+app/chroma_db/
+cleaned_texts/
+logs/
+# Python and local environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
