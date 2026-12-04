@@ -33,7 +33,7 @@ async def home(request: Request):
     return templates.TemplateResponse("index.html", {"request": request})
 
 @app.post("/ask")
-async def ask(
+def ask(
     question: str = Form(...),
     model_name: str = Form(None)
 ):

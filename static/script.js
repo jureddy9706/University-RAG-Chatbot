@@ -1,4 +1,4 @@
-// app/static/script.js
+// Browser chat client
 
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("chat-form");
@@ -37,7 +37,6 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const fd = new FormData();
       fd.append("question", question);
-      fd.append("model_name", "mistral");
 
       const res = await fetch("/ask", {
         method: "POST",

@@ -29,7 +29,7 @@ git clone https://github.com/jureddy9706/University-RAG-Chatbot.git
 cd University-RAG-Chatbot
 python3.11 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r Requirements.txt
+python -m pip install -r requirements.txt
 ollama pull mistral
 ```
 
@@ -47,11 +47,11 @@ Open http://127.0.0.1:8000. Optional batch client: `python -m app.chatbot_runner
 
 Edit [app/config.yaml](app/config.yaml). Defaults are Mistral, all-MiniLM-L6-v2 embeddings, 300-word chunks with 50-word overlap, five retrieved chunks, CPU embeddings and the [university sitemap](https://www.newhaven.edu/sitemap.xml). The scraper applies the configured URL inclusion and exclusion filters. Indexing upserts deterministic chunk IDs and removes stale indexed chunks after a successful indexing pass. The embedding model and collection must match between indexing and retrieval; rebuild the generated index when changing models.
 
-Generated text, indexes and SQLite logs are local artifacts and are not tracked. Back up any existing local data before refreshing. The scraper supports sitemap indexes and uses request timeouts; review site access rules before running it.
+Generated text, indexes and SQLite logs are local artifacts and are not tracked in this revision. The prior checked-in Chroma binary fragments did not include the SQLite catalog and are available in Git history; regenerate the index using the commands above. Back up any existing local data before refreshing. The scraper supports sitemap indexes and uses request timeouts; review site access rules before running it.
 
 ## Optional scheduled refresh
 
-Install Apache Airflow 2.8.1 in a compatible Python 3.11 environment using its official constraints, and ensure the application dependencies are available there. Configure the DAG folder to this repository's `airflow/` directory and keep the repository accessible to workers. See [the DAG](airflow/college_rag_update_dag.py). Its schedule is 02:00 on the first of each month. Scheduled execution requires a configured Airflow installation; local setup does not require Airflow.
+Install Apache Airflow 2.8.1 in a compatible Python 3.11 environment using its official constraints, and ensure the application dependencies are available there. Configure the DAG folder to this repository's `airflow/` directory and keep the repository accessible to workers. See [the DAG](airflow/college_rag_update_dag.py). Its schedule is 02:00 on the first of each month. Scheduled execution requires a configured Airflow installation; local setup does not require Airflow. A refresh can retain previously scraped files if pages disappear or fail to download; inspect the local corpus before deleting stale files.
 
 ## Evaluation and limitations
 
