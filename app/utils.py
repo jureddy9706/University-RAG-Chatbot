@@ -1,6 +1,5 @@
 # app/utils.py
 
-import os
 import time
 from typing import List, Callable, Any
 from functools import wraps
@@ -47,8 +46,8 @@ def load_questions(file_path: str) -> List[str]:
     return questions
 
 # RAG glue: get relevant chunks + query Ollama
-from debug_chroma import chroma_query as get_relevant_chunks
-from embed_documents import query_ollama
+from .debug_chroma import chroma_query as get_relevant_chunks
+from .embed_documents import query_ollama
 
 @retry_on_failure(max_retries=3, delay=2)
 def query_chroma_and_ollama(question: str, model_name: str) -> str:

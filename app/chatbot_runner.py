@@ -1,37 +1,31 @@
-# batch_run_questions.py
+"""Submit the example questions to a running chatbot API."""
+import argparse
+from pathlib import Path
 
-from chat_utils import query_chromadb, query_llm
-from evaluate_metrics import evaluate_answer
-from database import SessionLocal, QuestionAnswerLog
-from tqdm import tqdm
+import requests
 
-def load_questions(filepath="questions.txt"):
-    with open(filepath, "r") as f:
-        return [line.strip() for line in f if line.strip()]
+from .utils import load_questions
 
-def run_batch():
-    session = SessionLocal()
-    questions = load_questions("questions.txt")
 
-    for question in tqdm(questions):
+def run_batch(filepath="questions.txt", base_url="http://127.0.0.1:8000"):
+    failures = 0
+    for question in load_questions(filepath):
         try:
-            context = query_chromadb(question)
-            answer = query_llm(context)
-            score = evaluate_answer(question, answer)
-
-            log_entry = QuestionAnswerLog(
-                question=question,
-                answer=answer,
-                evaluation_score=score
+            response = requests.post(
+                f"{base_url.rstrip('/')}/ask",
+                data={"question": question}, timeout=150,
             )
-            session.add(log_entry)
+            response.raise_for_status()
+            print(f"{question}\n{response.json()['answer']}\n")
+        except (requests.RequestException, KeyError, ValueError) as error:
+            failures += 1
+            print(f"Failed: {question}: {error}")
+    return failures
 
-        except Exception as e:
-            print(f"Error processing question: {question}\n{e}")
-
-    session.commit()
-    session.close()
-    print("✅ Batch processing complete. All entries saved to database.")
 
 if __name__ == "__main__":
-    run_batch()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--questions", default=str(Path(__file__).resolve().parent.parent / "questions.txt"))
+    parser.add_argument("--base-url", default="http://127.0.0.1:8000")
+    args = parser.parse_args()
+    raise SystemExit(bool(run_batch(args.questions, args.base_url)))
