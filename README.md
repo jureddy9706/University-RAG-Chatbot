@@ -6,7 +6,7 @@
 
 This is a production-grade, GPU-accelerated **Retrieval-Augmented Generation (RAG) chatbot** that answers queries about the University of New Haven using scraped web data. It uses **ChromaDB**, **Ollama LLM**, and **Apache Airflow** for automation, with deployment on **AWS EC2 (GPU)**.
 
----
+--
 
 ## 🚀 Features
 
